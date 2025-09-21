@@ -1,0 +1,1547 @@
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>潮尚 - 潮流服装购物网站</title>
+    <script src="https://res.gemcoder.com/js/reload.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+                  theme: {
+                      extend: {
+                          colors: {
+                              primary: '#1E293B',
+                              secondary: '#F97316',
+                              accent: '#8B5CF6',
+                              light: '#F8FAFC',
+                              dark: '#0F172A'
+                          },
+                          fontFamily: {
+                              inter: ['Inter', 'sans-serif'],
+                              poppins: ['Poppins', 'sans-serif']
+                          },
+                          spacing: {
+                              '128': '32rem',
+                              '144': '36rem'
+                          }
+                      }
+                  }
+              }
+    </script>
+    <style type="text/tailwindcss">
+      @layer utilities {
+          .content-auto {
+              content-visibility: auto;
+          }
+          .text-shadow {
+              text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+          }
+          .transition-custom {
+              transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+          .hover-scale {
+              transition: transform 0.3s ease;
+          }
+          .hover-scale:hover {
+              transform: scale(1.03);
+          }
+          .scrollbar-hide::-webkit-scrollbar {
+              display: none;
+          }
+          .scrollbar-hide {
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+          }
+      }
+    </style>
+  </head>
+  <body class="font-inter bg-light text-primary antialiased">
+    <!-- [MODULE] 7a2_主内容区域 -->
+    <div class="min-h-screen flex flex-col">
+      <!-- [MODULE] 3b9_头部导航 -->
+      <header
+        class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm transition-all duration-300"
+      >
+        <!-- [MODULE] 5c7_导航栏 -->
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16 md:h-20">
+            <!-- Logo -->
+            <div class="flex items-center">
+              <a href="javascript:void(0);" class="flex items-center">
+                <span
+                  class="text-2xl font-bold bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent"
+                >
+                  潮尚
+                </span>
+              </a>
+            </div>
+            <!-- 桌面端导航菜单 -->
+            <div class="hidden md:flex items-center space-x-8">
+              <a
+                href="javascript:void(0);"
+                class="text-primary font-medium hover:text-secondary transition-colors"
+              >
+                首页
+              </a>
+              <a
+                href="javascript:void(0);"
+                class="text-gray-600 font-medium hover:text-secondary transition-colors"
+              >
+                男装
+              </a>
+              <a
+                href="javascript:void(0);"
+                class="text-gray-600 font-medium hover:text-secondary transition-colors"
+              >
+                女装
+              </a>
+              <a
+                href="javascript:void(0);"
+                class="text-gray-600 font-medium hover:text-secondary transition-colors"
+              >
+                配饰
+              </a>
+              <a
+                href="javascript:void(0);"
+                class="text-gray-600 font-medium hover:text-secondary transition-colors"
+              >
+                新品
+              </a>
+              <a
+                href="javascript:void(0);"
+                class="text-gray-600 font-medium hover:text-secondary transition-colors"
+              >
+                特惠
+              </a>
+            </div>
+            <!-- 用户功能区 -->
+            <div class="flex items-center space-x-4">
+              <button
+                class="text-gray-600 hover:text-secondary transition-colors"
+              >
+                <i class="fas fa-search text-lg"> </i>
+              </button>
+              <button
+                class="text-gray-600 hover:text-secondary transition-colors"
+              >
+                <i class="fas fa-user text-lg"> </i>
+              </button>
+              <button
+                class="text-gray-600 hover:text-secondary transition-colors relative"
+              >
+                <i class="fas fa-shopping-bag text-lg"> </i>
+                <span
+                  class="absolute -top-2 -right-2 bg-secondary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                >
+                  3
+                </span>
+              </button>
+              <button
+                class="md:hidden text-gray-600 hover:text-secondary transition-colors"
+                id="mobile-menu-button"
+              >
+                <i class="fas fa-bars text-xl"> </i>
+              </button>
+            </div>
+          </div>
+        </nav>
+        <!-- [/MODULE] 5c7_导航栏 -- 包含Logo、导航菜单和用户功能区 -->
+        <!-- 移动端导航菜单 -->
+        <div class="md:hidden hidden bg-white border-t" id="mobile-menu">
+          <div class="px-4 py-3 space-y-3">
+            <a
+              href="javascript:void(0);"
+              class="block py-2 text-primary font-medium"
+            >
+              首页
+            </a>
+            <a
+              href="javascript:void(0);"
+              class="block py-2 text-gray-600 hover:text-secondary"
+            >
+              男装
+            </a>
+            <a
+              href="javascript:void(0);"
+              class="block py-2 text-gray-600 hover:text-secondary"
+            >
+              女装
+            </a>
+            <a
+              href="javascript:void(0);"
+              class="block py-2 text-gray-600 hover:text-secondary"
+            >
+              配饰
+            </a>
+            <a
+              href="javascript:void(0);"
+              class="block py-2 text-gray-600 hover:text-secondary"
+            >
+              新品
+            </a>
+            <a
+              href="javascript:void(0);"
+              class="block py-2 text-gray-600 hover:text-secondary"
+            >
+              特惠
+            </a>
+          </div>
+        </div>
+      </header>
+      <!-- [/MODULE] 3b9_头部导航 -- 包含导航栏和移动端菜单 -->
+      <main class="flex-grow">
+        <!-- [MODULE] 8d1_首页轮播 -->
+        <section
+          class="relative overflow-hidden bg-gradient-to-r from-dark to-primary"
+        >
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col md:flex-row items-center py-12 md:py-20 lg:py-24"
+            >
+              <div class="md:w-1/2 text-white z-10">
+                <h1
+                  class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight mb-4 text-shadow"
+                >
+                  2023夏季
+                  <br />
+                  潮流新品
+                </h1>
+                <p class="text-gray-200 text-lg md:text-xl mb-8 max-w-md">
+                  探索最新潮流趋势，展现个性风格，成为街头焦点。限时优惠，全场低至5折起。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                  <a
+                    href="javascript:void(0);"
+                    class="bg-secondary hover:bg-secondary/90 text-white font-medium py-3 px-6 rounded-full transition-all hover:shadow-lg hover:shadow-secondary/20 text-center"
+                  >
+                    立即选购
+                  </a>
+                  <a
+                    href="javascript:void(0);"
+                    class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-medium py-3 px-6 rounded-full transition-all border border-white/30 text-center"
+                  >
+                    了解更多
+                  </a>
+                </div>
+              </div>
+              <div class="md:w-1/2 mt-10 md:mt-0 relative">
+                <img
+                  src="https://design.gemcoder.com/staticResource/echoAiSystemImages/da35868a5d898f94522a549cebf12780.png"
+                  alt="夏季潮流新品"
+                  class="w-full h-auto object-cover rounded-lg shadow-2xl hover-scale"
+                />
+                <div
+                  class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg hidden md:block"
+                >
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center"
+                    >
+                      <i class="fas fa-truck text-secondary text-xl"> </i>
+                    </div>
+                    <div>
+                      <p class="font-medium">免费配送</p>
+                      <p class="text-sm text-gray-500">订单满299元</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 装饰元素 -->
+          <div
+            class="absolute top-1/4 right-0 w-64 h-64 bg-secondary/10 rounded-full filter blur-3xl"
+          ></div>
+          <div
+            class="absolute bottom-1/4 left-10 w-80 h-80 bg-accent/10 rounded-full filter blur-3xl"
+          ></div>
+        </section>
+        <!-- [/MODULE] 8d1_首页轮播 -- 展示夏季潮流新品和促销信息 -->
+        <!-- [MODULE] 2e5_分类导航 -->
+        <section class="py-12 bg-white">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+              <!-- 男装分类 -->
+              <a
+                href="javascript:void(0);"
+                class="group relative rounded-xl overflow-hidden h-40 hover-scale"
+              >
+                <img
+                  src='./api/searchImage?query=men"s fashion collection, trendy casual wear, minimal background, high quality product photography&width=400&height=400'
+                  alt="男装"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end"
+                >
+                  <div class="p-4 text-white">
+                    <h3 class="font-bold text-lg">男装</h3>
+                    <p class="text-sm text-gray-200">探索系列</p>
+                  </div>
+                </div>
+              </a>
+              <!-- 女装分类 -->
+              <a
+                href="javascript:void(0);"
+                class="group relative rounded-xl overflow-hidden h-40 hover-scale"
+              >
+                <img
+                  src='./api/searchImage?query=women"s fashion collection, stylish summer dresses, minimal background, high quality product photography&width=400&height=400'
+                  alt="女装"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end"
+                >
+                  <div class="p-4 text-white">
+                    <h3 class="font-bold text-lg">女装</h3>
+                    <p class="text-sm text-gray-200">探索系列</p>
+                  </div>
+                </div>
+              </a>
+              <!-- 配饰分类 -->
+              <a
+                href="javascript:void(0);"
+                class="group relative rounded-xl overflow-hidden h-40 hover-scale"
+              >
+                <img
+                  src="https://design.gemcoder.com/staticResource/echoAiSystemImages/9fc614e6d89cbd5f10ddd11ab8e0c13c.png"
+                  alt="配饰"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end"
+                >
+                  <div class="p-4 text-white">
+                    <h3 class="font-bold text-lg">配饰</h3>
+                    <p class="text-sm text-gray-200">探索系列</p>
+                  </div>
+                </div>
+              </a>
+              <!-- 鞋履分类 -->
+              <a
+                href="javascript:void(0);"
+                class="group relative rounded-xl overflow-hidden h-40 hover-scale"
+              >
+                <img
+                  src="https://design.gemcoder.com/staticResource/echoAiSystemImages/ab4b48afd77faaf36fe0e2a32791d9c7.png"
+                  alt="鞋履"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end"
+                >
+                  <div class="p-4 text-white">
+                    <h3 class="font-bold text-lg">鞋履</h3>
+                    <p class="text-sm text-gray-200">探索系列</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- [/MODULE] 2e5_分类导航 -- 展示主要商品分类入口 -->
+        <!-- [MODULE] 9f1_新品上市 -->
+        <section class="py-16 bg-gray-50">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 标题区域 -->
+            <div class="flex justify-between items-end mb-10">
+              <div>
+                <h2 class="text-3xl font-bold mb-2">新品上市</h2>
+                <p class="text-gray-600">探索我们最新的潮流单品</p>
+              </div>
+              <a
+                href="javascript:void(0);"
+                class="hidden md:flex items-center text-secondary font-medium hover:text-accent transition-colors"
+              >
+                查看全部
+                <i class="fas fa-arrow-right ml-2"> </i>
+              </a>
+            </div>
+            <!-- 新品商品列表 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- 商品1 -->
+              <div
+                class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+              >
+                <div class="relative">
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/aa0ef6b7f4ea23eaf237f0792ecb46b6.png"
+                    alt="潮流印花T恤"
+                    class="w-full h-64 object-cover"
+                  />
+                  <div class="absolute top-3 right-3">
+                    <button
+                      class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                    >
+                      <i class="far fa-heart"> </i>
+                    </button>
+                  </div>
+                  <div class="absolute top-3 left-3">
+                    <span
+                      class="bg-secondary text-white text-xs font-bold px-2 py-1 rounded"
+                    >
+                      新品
+                    </span>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center text-yellow-400 text-sm mb-1">
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star-half-alt"> </i>
+                    <span class="text-gray-500 ml-1"> (42) </span>
+                  </div>
+                  <h3
+                    class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                  >
+                    潮流印花T恤
+                  </h3>
+                  <p class="text-gray-500 text-sm mb-2">夏季新款</p>
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-lg"> ¥199 </span>
+                    <button
+                      class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                    >
+                      <i class="fas fa-shopping-cart"> </i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- 商品2 -->
+              <div
+                class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+              >
+                <div class="relative">
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/78e14d861a988b84c9f90ffbfc52717c.png"
+                    alt="休闲工装短裤"
+                    class="w-full h-64 object-cover"
+                  />
+                  <div class="absolute top-3 right-3">
+                    <button
+                      class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                    >
+                      <i class="far fa-heart"> </i>
+                    </button>
+                  </div>
+                  <div class="absolute top-3 left-3">
+                    <span
+                      class="bg-secondary text-white text-xs font-bold px-2 py-1 rounded"
+                    >
+                      新品
+                    </span>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center text-yellow-400 text-sm mb-1">
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="far fa-star"> </i>
+                    <span class="text-gray-500 ml-1"> (28) </span>
+                  </div>
+                  <h3
+                    class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                  >
+                    休闲工装短裤
+                  </h3>
+                  <p class="text-gray-500 text-sm mb-2">夏季新款</p>
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-lg"> ¥259 </span>
+                    <button
+                      class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                    >
+                      <i class="fas fa-shopping-cart"> </i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- 商品3 -->
+              <div
+                class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+              >
+                <div class="relative">
+                  <img
+                    src='./api/searchImage?query=stylish women"s dress, summer fashion, floral print, minimal background, high quality product photography&width=400&height=400'
+                    alt="碎花连衣裙"
+                    class="w-full h-64 object-cover"
+                  />
+                  <div class="absolute top-3 right-3">
+                    <button
+                      class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                    >
+                      <i class="far fa-heart"> </i>
+                    </button>
+                  </div>
+                  <div class="absolute top-3 left-3">
+                    <span
+                      class="bg-secondary text-white text-xs font-bold px-2 py-1 rounded"
+                    >
+                      新品
+                    </span>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center text-yellow-400 text-sm mb-1">
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <span class="text-gray-500 ml-1"> (56) </span>
+                  </div>
+                  <h3
+                    class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                  >
+                    碎花连衣裙
+                  </h3>
+                  <p class="text-gray-500 text-sm mb-2">夏季新款</p>
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-lg"> ¥329 </span>
+                    <button
+                      class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                    >
+                      <i class="fas fa-shopping-cart"> </i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- 商品4 -->
+              <div
+                class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+              >
+                <div class="relative">
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/50e2aefa2d7dc328da3b24d82570ff76.png"
+                    alt="潮流运动鞋"
+                    class="w-full h-64 object-cover"
+                  />
+                  <div class="absolute top-3 right-3">
+                    <button
+                      class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                    >
+                      <i class="far fa-heart"> </i>
+                    </button>
+                  </div>
+                  <div class="absolute top-3 left-3">
+                    <span
+                      class="bg-secondary text-white text-xs font-bold px-2 py-1 rounded"
+                    >
+                      新品
+                    </span>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center text-yellow-400 text-sm mb-1">
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star"> </i>
+                    <i class="fas fa-star-half-alt"> </i>
+                    <span class="text-gray-500 ml-1"> (35) </span>
+                  </div>
+                  <h3
+                    class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                  >
+                    潮流运动鞋
+                  </h3>
+                  <p class="text-gray-500 text-sm mb-2">夏季新款</p>
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-lg"> ¥459 </span>
+                    <button
+                      class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                    >
+                      <i class="fas fa-shopping-cart"> </i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 移动端查看全部按钮 -->
+            <div class="mt-8 text-center md:hidden">
+              <a
+                href="javascript:void(0);"
+                class="inline-flex items-center text-secondary font-medium hover:text-accent transition-colors"
+              >
+                查看全部
+                <i class="fas fa-arrow-right ml-2"> </i>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- [/MODULE] 9f1_新品上市 -- 展示最新上架商品，包含商品图片、名称、价格、评分和加入购物车功能 -->
+        <!-- [MODULE] 4d3_促销横幅 -->
+        <section class="py-16 bg-gradient-to-r from-primary to-dark text-white">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+              <div class="md:w-1/2 mb-8 md:mb-0">
+                <span
+                  class="inline-block px-3 py-1 bg-secondary/20 text-secondary rounded-full text-sm font-medium mb-4"
+                >
+                  夏季特惠
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                  全场低至5折起
+                </h2>
+                <p class="text-gray-300 mb-6 max-w-md">
+                  限时优惠，精选潮流单品，打造你的夏日时尚造型。活动截止至2023年8月31日。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                  <a
+                    href="javascript:void(0);"
+                    class="bg-secondary hover:bg-secondary/90 text-white font-medium py-3 px-6 rounded-full transition-all hover:shadow-lg hover:shadow-secondary/20"
+                  >
+                    立即抢购
+                  </a>
+                  <div class="flex space-x-4">
+                    <div class="text-center">
+                      <div
+                        class="text-2xl font-bold bg-white/10 backdrop-blur-sm rounded-lg w-16 h-16 flex items-center justify-center"
+                        id="countdown-days"
+                      >
+                        15
+                      </div>
+                      <span class="text-sm text-gray-300"> 天 </span>
+                    </div>
+                    <div class="text-center">
+                      <div
+                        class="text-2xl font-bold bg-white/10 backdrop-blur-sm rounded-lg w-16 h-16 flex items-center justify-center"
+                        id="countdown-hours"
+                      >
+                        23
+                      </div>
+                      <span class="text-sm text-gray-300"> 时 </span>
+                    </div>
+                    <div class="text-center">
+                      <div
+                        class="text-2xl font-bold bg-white/10 backdrop-blur-sm rounded-lg w-16 h-16 flex items-center justify-center"
+                        id="countdown-minutes"
+                      >
+                        45
+                      </div>
+                      <span class="text-sm text-gray-300"> 分 </span>
+                    </div>
+                    <div class="text-center">
+                      <div
+                        class="text-2xl font-bold bg-white/10 backdrop-blur-sm rounded-lg w-16 h-16 flex items-center justify-center"
+                        id="countdown-seconds"
+                      >
+                        30
+                      </div>
+                      <span class="text-sm text-gray-300"> 秒 </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="md:w-5/12 relative">
+                <img
+                  src="https://design.gemcoder.com/staticResource/echoAiSystemImages/c99116112ee31ed55805bfbdfb2b6404.png"
+                  alt="夏季促销"
+                  class="w-full h-auto rounded-xl shadow-2xl hover-scale"
+                />
+                <div
+                  class="absolute -top-4 -right-4 bg-secondary text-white p-4 rounded-lg shadow-lg hidden md:block rotate-3"
+                >
+                  <div class="text-center">
+                    <p class="text-sm font-medium">限时折扣</p>
+                    <p class="text-2xl font-bold">50%</p>
+                    <p class="text-xs">OFF</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- [/MODULE] 4d3_促销横幅 -- 展示夏季特惠活动和倒计时 -->
+        <!-- [MODULE] 6e8_热销商品 -->
+        <section class="py-16 bg-white">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 标题区域 -->
+            <div class="flex justify-between items-end mb-10">
+              <div>
+                <h2 class="text-3xl font-bold mb-2">热销商品</h2>
+                <p class="text-gray-600">顾客最喜爱的潮流单品</p>
+              </div>
+              <div class="hidden md:flex space-x-2">
+                <button
+                  class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-gray-500 hover:border-secondary hover:text-secondary transition-colors"
+                  id="prev-hot"
+                >
+                  <i class="fas fa-chevron-left"> </i>
+                </button>
+                <button
+                  class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-gray-500 hover:border-secondary hover:text-secondary transition-colors"
+                  id="next-hot"
+                >
+                  <i class="fas fa-chevron-right"> </i>
+                </button>
+              </div>
+            </div>
+            <!-- 热销商品列表 -->
+            <div class="overflow-hidden">
+              <div
+                class="flex space-x-6 transition-transform duration-500"
+                id="hot-products-container"
+              >
+                <!-- 商品1 -->
+                <div
+                  class="min-w-[280px] sm:min-w-[320px] bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                >
+                  <div class="relative">
+                    <img
+                      src="https://design.gemcoder.com/staticResource/echoAiSystemImages/fb19d31715fd7dccb7c9d3d98f21beef.png"
+                      alt="复古牛仔夹克"
+                      class="w-full h-64 object-cover"
+                    />
+                    <div class="absolute top-3 right-3">
+                      <button
+                        class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                      >
+                        <i class="far fa-heart"> </i>
+                      </button>
+                    </div>
+                    <div class="absolute top-3 left-3">
+                      <span
+                        class="bg-accent text-white text-xs font-bold px-2 py-1 rounded"
+                      >
+                        热销
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <div class="flex items-center text-yellow-400 text-sm mb-1">
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <span class="text-gray-500 ml-1"> (128) </span>
+                    </div>
+                    <h3
+                      class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                    >
+                      复古牛仔夹克
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-2">春秋必备</p>
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-bold text-lg"> ¥359 </span>
+                        <span class="text-gray-400 line-through text-sm ml-2">
+                          ¥499
+                        </span>
+                      </div>
+                      <button
+                        class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                      >
+                        <i class="fas fa-shopping-cart"> </i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!-- 商品2 -->
+                <div
+                  class="min-w-[280px] sm:min-w-[320px] bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                >
+                  <div class="relative">
+                    <img
+                      src="https://design.gemcoder.com/staticResource/echoAiSystemImages/a6ea6b919f9c4a85a420b8e452900cfe.png"
+                      alt="潮流连帽卫衣"
+                      class="w-full h-64 object-cover"
+                    />
+                    <div class="absolute top-3 right-3">
+                      <button
+                        class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                      >
+                        <i class="far fa-heart"> </i>
+                      </button>
+                    </div>
+                    <div class="absolute top-3 left-3">
+                      <span
+                        class="bg-accent text-white text-xs font-bold px-2 py-1 rounded"
+                      >
+                        热销
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <div class="flex items-center text-yellow-400 text-sm mb-1">
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star-half-alt"> </i>
+                      <span class="text-gray-500 ml-1"> (96) </span>
+                    </div>
+                    <h3
+                      class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                    >
+                      潮流连帽卫衣
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-2">宽松版型</p>
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-bold text-lg"> ¥299 </span>
+                        <span class="text-gray-400 line-through text-sm ml-2">
+                          ¥399
+                        </span>
+                      </div>
+                      <button
+                        class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                      >
+                        <i class="fas fa-shopping-cart"> </i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!-- 商品3 -->
+                <div
+                  class="min-w-[280px] sm:min-w-[320px] bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                >
+                  <div class="relative">
+                    <img
+                      src="https://design.gemcoder.com/staticResource/echoAiSystemImages/e89ba2e1b9a26cfca006889846c8d946.png"
+                      alt="时尚皮质背包"
+                      class="w-full h-64 object-cover"
+                    />
+                    <div class="absolute top-3 right-3">
+                      <button
+                        class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                      >
+                        <i class="far fa-heart"> </i>
+                      </button>
+                    </div>
+                    <div class="absolute top-3 left-3">
+                      <span
+                        class="bg-accent text-white text-xs font-bold px-2 py-1 rounded"
+                      >
+                        热销
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <div class="flex items-center text-yellow-400 text-sm mb-1">
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="far fa-star"> </i>
+                      <span class="text-gray-500 ml-1"> (74) </span>
+                    </div>
+                    <h3
+                      class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                    >
+                      时尚皮质背包
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-2">百搭款式</p>
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-bold text-lg"> ¥399 </span>
+                        <span class="text-gray-400 line-through text-sm ml-2">
+                          ¥599
+                        </span>
+                      </div>
+                      <button
+                        class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                      >
+                        <i class="fas fa-shopping-cart"> </i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!-- 商品4 -->
+                <div
+                  class="min-w-[280px] sm:min-w-[320px] bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                >
+                  <div class="relative">
+                    <img
+                      src="https://design.gemcoder.com/staticResource/echoAiSystemImages/9680f55ac2f19301e312ad3d54e552d7.png"
+                      alt="潮流太阳镜"
+                      class="w-full h-64 object-cover"
+                    />
+                    <div class="absolute top-3 right-3">
+                      <button
+                        class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                      >
+                        <i class="far fa-heart"> </i>
+                      </button>
+                    </div>
+                    <div class="absolute top-3 left-3">
+                      <span
+                        class="bg-accent text-white text-xs font-bold px-2 py-1 rounded"
+                      >
+                        热销
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <div class="flex items-center text-yellow-400 text-sm mb-1">
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star-half-alt"> </i>
+                      <span class="text-gray-500 ml-1"> (102) </span>
+                    </div>
+                    <h3
+                      class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                    >
+                      潮流太阳镜
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-2">UV防护</p>
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-bold text-lg"> ¥159 </span>
+                        <span class="text-gray-400 line-through text-sm ml-2">
+                          ¥259
+                        </span>
+                      </div>
+                      <button
+                        class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                      >
+                        <i class="fas fa-shopping-cart"> </i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!-- 商品5 -->
+                <div
+                  class="min-w-[280px] sm:min-w-[320px] bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group"
+                >
+                  <div class="relative">
+                    <img
+                      src="https://design.gemcoder.com/staticResource/echoAiSystemImages/a6ec4c7868021c8cac2d1a2a73bd7d5b.png"
+                      alt="亚麻休闲衬衫"
+                      class="w-full h-64 object-cover"
+                    />
+                    <div class="absolute top-3 right-3">
+                      <button
+                        class="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-500 hover:text-secondary transition-colors"
+                      >
+                        <i class="far fa-heart"> </i>
+                      </button>
+                    </div>
+                    <div class="absolute top-3 left-3">
+                      <span
+                        class="bg-accent text-white text-xs font-bold px-2 py-1 rounded"
+                      >
+                        热销
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <div class="flex items-center text-yellow-400 text-sm mb-1">
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="fas fa-star"> </i>
+                      <i class="far fa-star"> </i>
+                      <span class="text-gray-500 ml-1"> (88) </span>
+                    </div>
+                    <h3
+                      class="font-medium mb-1 group-hover:text-secondary transition-colors"
+                    >
+                      亚麻休闲衬衫
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-2">透气舒适</p>
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-bold text-lg"> ¥239 </span>
+                        <span class="text-gray-400 line-through text-sm ml-2">
+                          ¥329
+                        </span>
+                      </div>
+                      <button
+                        class="w-10 h-10 bg-primary/10 hover:bg-primary/20 rounded-full flex items-center justify-center text-primary transition-colors"
+                      >
+                        <i class="fas fa-shopping-cart"> </i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 移动端查看全部按钮 -->
+            <div class="mt-8 text-center md:hidden">
+              <a
+                href="javascript:void(0);"
+                class="inline-flex items-center text-secondary font-medium hover:text-accent transition-colors"
+              >
+                查看全部
+                <i class="fas fa-arrow-right ml-2"> </i>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- [/MODULE] 6e8_热销商品 -- 展示顾客最喜爱的潮流单品，包含商品图片、名称、价格、评分和加入购物车功能 -->
+        <!-- [MODULE] 1g5_品牌故事 -->
+        <section class="py-16 bg-gray-50">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+              <div class="md:w-1/2">
+                <span
+                  class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4"
+                >
+                  品牌故事
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                  定义你的潮流风格
+                </h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                  潮尚成立于2010年，是一家致力于为年轻人提供时尚、高品质服装的潮流品牌。我们相信每个人都应该有机会表达自己的个性和风格，因此我们不断探索最新的时尚趋势，结合舒适与实用，为您带来独特的穿着体验。
+                </p>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                  我们的设计团队由来自全球各地的时尚专家组成，他们紧跟国际潮流，同时融入本土文化元素，创造出既有国际视野又不失本土特色的时尚单品。从面料选择到工艺制作，我们都精益求精，确保每一件产品都能满足您对品质的追求。
+                </p>
+                <a
+                  href="javascript:void(0);"
+                  class="inline-flex items-center bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-full transition-all hover:shadow-lg hover:shadow-primary/20"
+                >
+                  了解更多
+                  <i class="fas fa-arrow-right ml-2"> </i>
+                </a>
+              </div>
+              <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                <div class="space-y-4">
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/445c1a88ede3fe98c765d5839fc1055c.png"
+                    alt="设计工作室"
+                    class="rounded-lg shadow-md hover-scale"
+                  />
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/ae094d601297a2f934478241221a18c2.png"
+                    alt="时装秀"
+                    class="rounded-lg shadow-md hover-scale mt-8"
+                  />
+                </div>
+                <div class="space-y-4 mt-8">
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/6d193fd38d5ddf803d83d221050f4257.png"
+                    alt="面料选择"
+                    class="rounded-lg shadow-md hover-scale"
+                  />
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/485b498d2d75484f7cef56c9fa60ea08.png"
+                    alt="生产线"
+                    class="rounded-lg shadow-md hover-scale"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- [/MODULE] 1g5_品牌故事 -- 介绍品牌背景、理念和特色 -->
+        <!-- [MODULE] 2h7_顾客评价 -->
+        <section class="py-16 bg-white">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 标题区域 -->
+            <div class="text-center mb-12">
+              <h2 class="text-3xl font-bold mb-2">顾客评价</h2>
+              <p class="text-gray-600 max-w-2xl mx-auto">
+                听听我们的顾客怎么说，他们的满意是我们最大的动力
+              </p>
+            </div>
+            <!-- 评价列表 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- 评价1 -->
+              <div
+                class="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition-all"
+              >
+                <div class="flex items-center text-yellow-400 mb-4">
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                </div>
+                <p class="text-gray-600 mb-6 italic">
+                  "衣服质量非常好，面料舒适，款式时尚。我已经是第三次购买了，每次都很满意。物流也很快，两天就收到了。"
+                </p>
+                <div class="flex items-center">
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/12de45965dcf7be4b39b7e712a9a7f7b.png"
+                    alt="顾客头像"
+                    class="w-12 h-12 rounded-full object-cover mr-4"
+                  />
+                  <div>
+                    <h4 class="font-medium">李明</h4>
+                    <p class="text-sm text-gray-500">购买了复古牛仔夹克</p>
+                  </div>
+                </div>
+              </div>
+              <!-- 评价2 -->
+              <div
+                class="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition-all"
+              >
+                <div class="flex items-center text-yellow-400 mb-4">
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star-half-alt"> </i>
+                </div>
+                <p class="text-gray-600 mb-6 italic">
+                  "碎花连衣裙太漂亮了！穿上身效果很好，收到了很多朋友的赞美。尺码标准，面料轻薄透气，非常适合夏天穿着。"
+                </p>
+                <div class="flex items-center">
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/1171edf189c0a30eb1612d50e2404be6.png"
+                    alt="顾客头像"
+                    class="w-12 h-12 rounded-full object-cover mr-4"
+                  />
+                  <div>
+                    <h4 class="font-medium">张婷</h4>
+                    <p class="text-sm text-gray-500">购买了碎花连衣裙</p>
+                  </div>
+                </div>
+              </div>
+              <!-- 评价3 -->
+              <div
+                class="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition-all"
+              >
+                <div class="flex items-center text-yellow-400 mb-4">
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                  <i class="fas fa-star"> </i>
+                </div>
+                <p class="text-gray-600 mb-6 italic">
+                  "作为一个潮流爱好者，我对潮尚的产品非常满意。他们的设计很有特色，不容易撞衫。客服也很贴心，解答了我很多问题。"
+                </p>
+                <div class="flex items-center">
+                  <img
+                    src="https://design.gemcoder.com/staticResource/echoAiSystemImages/80fd6a380fd361fb2d5fad7f9a13934b.png"
+                    alt="顾客头像"
+                    class="w-12 h-12 rounded-full object-cover mr-4"
+                  />
+                  <div>
+                    <h4 class="font-medium">王浩</h4>
+                    <p class="text-sm text-gray-500">购买了潮流运动鞋</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- [/MODULE] 2h7_顾客评价 -- 展示顾客对产品的评价和反馈 -->
+        <!-- [MODULE] 8j3_订阅区域 -->
+        <section
+          class="py-16 bg-gradient-to-r from-secondary to-accent text-white"
+        >
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">订阅我们的 newsletter</h2>
+            <p class="text-white/80 max-w-2xl mx-auto mb-8">
+              订阅获取最新潮流资讯、独家优惠和新品发布信息，成为第一个了解我们最新动态的人。
+            </p>
+            <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                placeholder="输入您的邮箱地址"
+                class="flex-grow px-4 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-white/50 text-gray-800"
+              />
+              <button
+                type="submit"
+                class="bg-white text-secondary hover:bg-gray-100 font-medium py-3 px-6 rounded-full transition-all hover:shadow-lg"
+              >
+                立即订阅
+              </button>
+            </form>
+            <p class="text-white/60 text-sm mt-4">
+              我们尊重您的隐私，不会向第三方分享您的信息。您可以随时取消订阅。
+            </p>
+          </div>
+        </section>
+        <!-- [/MODULE] 8j3_订阅区域 -- 提供邮件订阅功能，获取最新资讯和优惠 -->
+      </main>
+      <!-- [MODULE] 6k9_页脚 -->
+      <footer class="bg-primary text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12"
+          >
+            <!-- 品牌信息 -->
+            <div>
+              <h3 class="text-2xl font-bold mb-4">潮尚</h3>
+              <p class="text-gray-400 mb-6">
+                定义你的潮流风格，展现独特个性。我们致力于为年轻人提供时尚、高品质的服装和配饰。
+              </p>
+              <div class="flex space-x-4">
+                <a
+                  href="javascript:void(0);"
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors"
+                >
+                  <i class="fab fa-weibo"> </i>
+                </a>
+                <a
+                  href="javascript:void(0);"
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors"
+                >
+                  <i class="fab fa-wechat"> </i>
+                </a>
+                <a
+                  href="javascript:void(0);"
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors"
+                >
+                  <i class="fab fa-instagram"> </i>
+                </a>
+                <a
+                  href="javascript:void(0);"
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors"
+                >
+                  <i class="fab fa-tiktok"> </i>
+                </a>
+              </div>
+            </div>
+            <!-- 快速链接 -->
+            <div>
+              <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+              <ul class="space-y-2">
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    首页
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    男装
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    女装
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    配饰
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    新品上市
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    特惠活动
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <!-- 客户服务 -->
+            <div>
+              <h4 class="text-lg font-semibold mb-4">客户服务</h4>
+              <ul class="space-y-2">
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    联系我们
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    常见问题
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    配送信息
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    退换政策
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    尺码指南
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    隐私政策
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <!-- 联系信息 -->
+            <div>
+              <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+              <ul class="space-y-3">
+                <li class="flex items-start">
+                  <i class="fas fa-map-marker-alt mt-1 mr-3 text-secondary">
+                  </i>
+                  <span class="text-gray-400">
+                    北京市朝阳区建国路88号潮尚大厦15层
+                  </span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-phone mr-3 text-secondary"> </i>
+                  <span class="text-gray-400"> 400-123-4567 </span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-envelope mr-3 text-secondary"> </i>
+                  <span class="text-gray-400"> info@chaoshang.com </span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-clock mr-3 text-secondary"> </i>
+                  <span class="text-gray-400"> 周一至周日 9:00-22:00 </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="border-t border-white/10 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+              <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                © 2023 潮尚. 保留所有权利.
+              </p>
+              <div class="flex items-center space-x-4">
+                <img
+                  src="https://design.gemcoder.com/staticResource/echoAiSystemImages/0b581fafb09a177545ac91736764d7ce.png"
+                  alt="Visa"
+                  class="h-6"
+                />
+                <img
+                  src="https://design.gemcoder.com/staticResource/echoAiSystemImages/ad480d1e40279f98c74694a8d1f95f9d.png"
+                  alt="Mastercard"
+                  class="h-6"
+                />
+                <img
+                  src="https://design.gemcoder.com/staticResource/echoAiSystemImages/6b5d3e9e301e5a69b2310b49892dc5b5.png"
+                  alt="支付宝"
+                  class="h-6"
+                />
+                <img
+                  src="https://design.gemcoder.com/staticResource/echoAiSystemImages/4d3731a0c5723bb618310369c0046c28.png"
+                  alt="微信支付"
+                  class="h-6"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- [/MODULE] 6k9_页脚 -- 包含品牌信息、快速链接、客户服务和联系信息 -->
+    </div>
+    <!-- [/MODULE] 7a2_主内容区域 -- 潮流服装网站完整页面内容 -->
+    <!-- [JSMOD] 9d1_移动端菜单交互 -->
+    <script id="mobile-menu-script">
+      // 移动端菜单切换
+              document.addEventListener('DOMContentLoaded', () => {
+                  const mobileMenuButton = document.getElementById('mobile-menu-button');
+                  const mobileMenu = document.getElementById('mobile-menu');
+
+                  if (mobileMenuButton && mobileMenu) {
+                      mobileMenuButton.addEventListener('click', () => {
+                          mobileMenu.classList.toggle('hidden');
+
+                          // 切换图标
+                          const icon = mobileMenuButton.querySelector('i');
+                          if (mobileMenu.classList.contains('hidden')) {
+                              icon.classList.remove('fa-times');
+                              icon.classList.add('fa-bars');
+                          } else {
+                              icon.classList.remove('fa-bars');
+                              icon.classList.add('fa-times');
+                          }
+                      });
+                  }
+                  // 导航栏滚动效果
+                  const header = document.querySelector('header');
+                  let lastScrollTop = 0;
+
+                  window.addEventListener('scroll', () => {
+                      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                      if (scrollTop > 50) {
+                          header.classList.add('shadow-md');
+                          header.classList.remove('shadow-sm');
+                      } else {
+                          header.classList.remove('shadow-md');
+                          header.classList.add('shadow-sm');
+                      }
+
+                      lastScrollTop = scrollTop;
+                  });
+              });
+    </script>
+    <!-- [/JSMOD] 9d1_移动端菜单交互 -- 实现移动端菜单的显示/隐藏切换和导航栏滚动效果 -->
+    <!-- [JSMOD] 2f3_热销商品轮播 -->
+    <script id="hot-products-script">
+      document.addEventListener('DOMContentLoaded', () => {
+                  const container = document.getElementById('hot-products-container');
+                  const prevButton = document.getElementById('prev-hot');
+                  const nextButton = document.getElementById('next-hot');
+
+                  if (container && prevButton && nextButton) {
+                      let position = 0;
+                      const itemWidth = 320 + 24; // 商品宽度 + 间距
+                      const visibleItems = window.innerWidth >= 1024 ? 3 : 2;
+                      const maxPosition = Math.max(0, container.children.length - visibleItems);
+                      const moveAmount = visibleItems * itemWidth;
+
+                      // 下一个按钮
+                      nextButton.addEventListener('click', () => {
+                          if (Math.abs(position) < maxPosition * itemWidth) {
+                              position -= moveAmount;
+                              container.style.transform = `translateX(${position}px)`;
+                          }
+                      });
+
+                      // 上一个按钮
+                      prevButton.addEventListener('click', () => {
+                          if (position < 0) {
+                              position += moveAmount;
+                              container.style.transform = `translateX(${position}px)`;
+                          }
+                      });
+
+                      // 窗口大小变化时重新计算
+                      window.addEventListener('resize', () => {
+                          const newVisibleItems = window.innerWidth >= 1024 ? 3 : 2;
+                          if (newVisibleItems !== visibleItems) {
+                              position = 0;
+                              container.style.transform = 'translateX(0)';
+                          }
+                      });
+                  }
+              });
+    </script>
+    <!-- [/JSMOD] 2f3_热销商品轮播 -- 实现热销商品区域的左右滚动效果 -->
+    <!-- [JSMOD] 5e7_倒计时功能 -->
+    <script id="countdown-script">
+      document.addEventListener('DOMContentLoaded', () => {
+                  // 设置倒计时结束日期和时间 (示例: 当前时间 + 15天)
+                  const endDate = new Date();
+                  endDate.setDate(endDate.getDate() + 15);
+
+                  // 获取DOM元素
+                  const daysElement = document.getElementById('countdown-days');
+                  const hoursElement = document.getElementById('countdown-hours');
+                  const minutesElement = document.getElementById('countdown-minutes');
+                  const secondsElement = document.getElementById('countdown-seconds');
+
+                  if (daysElement && hoursElement && minutesElement && secondsElement) {
+                      // 更新倒计时函数
+                      function updateCountdown() {
+                          const now = new Date();
+                          const diff = endDate - now;
+
+                          // 计算天、时、分、秒
+                          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                          // 更新DOM
+                          daysElement.textContent = days.toString().padStart(2, '0');
+                          hoursElement.textContent = hours.toString().padStart(2, '0');
+                          minutesElement.textContent = minutes.toString().padStart(2, '0');
+                          secondsElement.textContent = seconds.toString().padStart(2, '0');
+
+                          // 如果倒计时结束
+                          if (diff <= 0) {
+                              clearInterval(timer);
+                              daysElement.textContent = '00';
+                              hoursElement.textContent = '00';
+                              minutesElement.textContent = '00';
+                              secondsElement.textContent = '00';
+                          }
+                      }
+
+                      // 立即更新一次
+                      updateCountdown();
+
+                      // 每秒更新一次
+                      const timer = setInterval(updateCountdown, 1000);
+                  }
+              });
+    </script>
+    <!-- [/JSMOD] 5e7_倒计时功能 -- 实现促销活动的倒计时显示 -->
+    <!-- [JSMOD] 7c2_商品交互效果 -->
+    <script id="product-interactions-script">
+      document.addEventListener('DOMContentLoaded', () => {
+                  // 收藏按钮交互
+                  const favoriteButtons = document.querySelectorAll('.fa-heart').forEach(button => {
+                      button.addEventListener('click', (e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+
+                          const icon = e.currentTarget;
+                          if (icon.classList.contains('far')) {
+                              icon.classList.remove('far');
+                              icon.classList.add('fas');
+                              icon.classList.add('text-secondary');
+                          } else {
+                              icon.classList.remove('fas');
+                              icon.classList.remove('text-secondary');
+                              icon.classList.add('far');
+                          }
+                      });
+                  });
+
+                  // 加入购物车按钮动画
+                  const addToCartButtons = document.querySelectorAll('.fa-shopping-cart').forEach(button => {
+                      button.parentElement.addEventListener('click', (e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+
+                          const btn = e.currentTarget;
+                          btn.classList.add('scale-90');
+                          setTimeout(() => {
+                              btn.classList.remove('scale-90');
+                          }, 200);
+
+                          // 这里可以添加加入购物车的逻辑
+                          alert('商品已加入购物车！');
+                      });
+                  });
+              });
+    </script>
+    <!-- [/JSMOD] 7c2_商品交互效果 -- 实现收藏按钮切换和加入购物车按钮动画效果 -->
+  </body>
+</html>
